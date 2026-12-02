@@ -112,12 +112,15 @@ export function drawCar(ctx, car, scale) {
   ctx.globalAlpha = 1;
 
   // wheels
-  ctx.fillStyle = '#161020';
+  ctx.fillStyle = '#120c1c';
   const wheel = (x, side, angle) => {
     ctx.save();
-    ctx.translate(x, side * (h * 0.92));
+    ctx.translate(x, side * (h * 0.98));
     ctx.rotate(angle);
-    ctx.fillRect(-0.42, -0.2, 0.84, 0.4);
+    ctx.fillRect(-0.5, -0.26, 1.0, 0.52);
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.fillRect(-0.5, -0.26, 1.0, 0.16);
+    ctx.fillStyle = '#120c1c';
     ctx.restore();
   };
   wheel(l * 0.27, 1, car.steer * 0.42);
@@ -137,8 +140,16 @@ export function drawCar(ctx, car, scale) {
   poly(ctx, body);
   ctx.fillStyle = spec.livery;
   ctx.fill();
-  ctx.lineWidth = 0.09;
+  ctx.lineWidth = 0.12;
   ctx.strokeStyle = '#0d0816';
+  ctx.stroke();
+
+  // livery stripe down the spine: each car reads as its own machine
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.lineWidth = 0.22;
+  ctx.beginPath();
+  ctx.moveTo(l * 0.34, 0);
+  ctx.lineTo(-l * 0.4, 0);
   ctx.stroke();
 
   // nose shadow band and side strakes give the shape a front

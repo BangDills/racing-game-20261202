@@ -59,7 +59,7 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
-let dossier: Uint8Array;
+let dossier: Uint8Array | null = null;
 try {
   dossier = buildDossier(outDir, caps);
 } catch (err) {
@@ -67,6 +67,7 @@ try {
   console.error(`entry: dossier refused (${err.limit ?? 'rule'}): ${err.message}`);
   process.exit(1);
 }
+if (!dossier) process.exit(1);
 writeFileSync(join(outDir, 'dossier.json'), dossier);
 
 if (dossier.byteLength > DOSSIER_MAX_BYTES) {

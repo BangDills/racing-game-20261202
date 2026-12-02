@@ -226,6 +226,7 @@ function afterFinish(world, car) {
   car.finished = true;
   car.finishTime = world.race.clock;
   car.prog = Math.max(car.prog, LAPS * world.track.length);
+  if (car.player) world.race.lapTime = car.last ?? 0;
 }
 
 function rank(world) {
@@ -256,7 +257,7 @@ function drawMapScreen(world) {
   ctx.letterSpacing = '0px';
   ctx.fillStyle = 'rgba(255,243,224,0.6)';
   ctx.font = '600 13px ui-monospace, Menlo, Consolas, monospace';
-  ctx.fillText(`${(world.track.length / 1000).toFixed(2)} KM   ·   9 TURNS   ·   3 LAPS   ·   ${world.seed}`, 54, 88);
+  ctx.fillText(`${(world.track.length / 1000).toFixed(2)} KM   ·   9 TURNS   ·   3 LAPS   ·   SEED ${world.seed}`, 54, 88);
 
   drawTrackMap(ctx, world.track, 40, 110, VIEW.width - 80, VIEW.height - 190, {
     cars: world.race.field,
